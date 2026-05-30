@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — Ujian Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hijau:#0f4c35; --hijau-mid:#166b4a; --hijau-light:#22c55e;
+    --emas:#d4a855; --emas-light:#f0c97a; --krem:#fdf6e3;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body {
+    font-family:'Plus Jakarta Sans',sans-serif;
+    min-height:100vh; display:flex;
+    background:linear-gradient(135deg, var(--hijau) 0%, #1a4a2e 100%);
+    align-items:center; justify-content:center; padding:20px;
+    position:relative; overflow:hidden;
+  }
+  body::before {
+    content:'';position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 50%, rgba(212,168,85,0.08) 0%, transparent 50%),
+                     radial-gradient(circle at 85% 20%, rgba(34,197,94,0.05) 0%, transparent 50%);
+  }
+  .login-container {
+    width:100%; max-width:440px; position:relative; z-index:1;
+    animation: slideUp 0.6s ease;
+  }
+  .login-header { text-align:center; margin-bottom:32px; }
+  .logo-circle {
+    width:72px; height:72px; border-radius:50%;
+    background:linear-gradient(135deg, var(--emas), var(--emas-light));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Amiri',serif; font-size:32px; color:var(--hijau);
+    font-weight:700; margin:0 auto 16px;
+    box-shadow:0 8px 32px rgba(212,168,85,0.4);
+  }
+  .login-header h1 { color:white; font-size:22px; font-weight:800; }
+  .login-header p { color:rgba(255,255,255,0.55); font-size:13px; margin-top:4px; }
+
+  .card {
+    background:white; border-radius:20px; padding:36px;
+    box-shadow:0 30px 80px rgba(0,0,0,0.25);
+  }
+  .tabs {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:6px; background:#f1f5f1; border-radius:10px; padding:4px;
+    margin-bottom:28px;
+  }
+  .tab {
+    padding:9px; border-radius:8px; font-size:13px; font-weight:600;
+    border:none; cursor:pointer; transition:all 0.2s;
+    color:#6b7a6e; background:transparent;
+  }
+  .tab.active { background:var(--hijau); color:white; }
+  .form-group { margin-bottom:18px; }
+  label { display:block; font-size:12px; font-weight:700; color:#374151; margin-bottom:7px; letter-spacing:0.5px; }
+  input, select {
+    width:100%; padding:12px 16px; border-radius:10px;
+    border:1.5px solid #e5e7eb; font-size:14px;
+    font-family:inherit; transition:all 0.2s; outline:none;
+    background: #fafafa;
+  }
+  input:focus, select:focus { border-color:var(--hijau); background:white; box-shadow:0 0 0 3px rgba(15,76,53,0.08); }
+  .role-select { margin-bottom:20px; }
+  .role-grid {
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:8px; margin-bottom:20px;
+  }
+  .role-btn {
+    padding:12px 8px; border-radius:10px; border:1.5px solid #e5e7eb;
+    background:white; cursor:pointer; transition:all 0.2s;
+    text-align:center; font-family:inherit;
+  }
+  .role-btn .r-icon { font-size:22px; display:block; margin-bottom:4px; }
+  .role-btn .r-label { font-size:11px; font-weight:700; color:#374151; }
+  .role-btn.selected { border-color:var(--hijau); background:rgba(15,76,53,0.06); }
+  .role-btn.selected .r-label { color:var(--hijau); }
+
+  .btn-login {
+    width:100%; padding:14px; background:linear-gradient(135deg,var(--hijau),var(--hijau-mid));
+    color:white; border:none; border-radius:12px; font-size:15px;
+    font-weight:700; cursor:pointer; transition:all 0.25s; font-family:inherit;
+    margin-top:4px;
+  }
+  .btn-login:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(15,76,53,0.35); }
+  .btn-login:active { transform:translateY(0); }
+
+  .divider { text-align:center; margin:16px 0; color:#9ca3af; font-size:12px; position:relative; }
+  .divider::before, .divider::after {
+    content:''; position:absolute; top:50%; width:40%; height:1px; background:#e5e7eb;
+  }
+  .divider::before{left:0} .divider::after{right:0}
+
+  .demo-accounts { background:#f9fafb; border-radius:10px; padding:14px; }
+  .demo-title { font-size:11px; font-weight:700; color:#6b7a6e; margin-bottom:8px; letter-spacing:0.5px; }
+  .demo-item {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:7px 10px; border-radius:7px; cursor:pointer;
+    transition:background 0.15s; margin-bottom:4px;
+  }
+  .demo-item:hover { background:#e5e7eb; }
+  .demo-item:last-child { margin-bottom:0; }
+  .demo-role { font-size:12px; font-weight:600; color:var(--hijau); }
+  .demo-cred { font-size:11px; color:#9ca3af; font-family:monospace; }
+  .use-btn { font-size:11px; color:var(--hijau); font-weight:700; background:rgba(15,76,53,0.1); padding:3px 8px; border-radius:4px; }
+
+  .back-link { text-align:center; margin-top:20px; }
+  .back-link a { color:rgba(255,255,255,0.6); font-size:13px; text-decoration:none; }
+  .back-link a:hover { color:white; }
+
+  @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+</style>
+</head>
+<body>
+<div class="login-container">
+  <div class="login-header">
+    <div class="logo-circle">م</div>
+    <h1>MAS AT-TAHZIB</h1>
+    <p>Platform Ujian & Pembelajaran Online</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('login')">Masuk</button>
+      <button class="tab" onclick="switchTab('daftar')">Daftar</button>
+    </div>
+
+    <div id="tab-login">
+      <div style="margin-bottom:16px;">
+        <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:8px;letter-spacing:0.5px;">MASUK SEBAGAI</div>
+        <div class="role-grid">
+          <button class="role-btn selected" onclick="selectRole(this,'siswa')">
+            <span class="r-icon">🎓</span><span class="r-label">Siswa</span>
+          </button>
+          <button class="role-btn" onclick="selectRole(this,'guru')">
+            <span class="r-icon">👨‍🏫</span><span class="r-label">Guru</span>
+          </button>
+          <button class="role-btn" onclick="selectRole(this,'pengawas')">
+            <span class="r-icon">👁️</span><span class="r-label">Pengawas</span>
+          </button>
+          <button class="role-btn" onclick="selectRole(this,'admin')">
+            <span class="r-icon">⚙️</span><span class="r-label">Admin</span>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>USERNAME / NIS</label>
+        <input type="text" id="username" placeholder="Masukkan username atau NIS" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <input type="password" id="password" placeholder="Masukkan password" autocomplete="current-password">
+      </div>
+      <button class="btn-login" onclick="doLogin()">Masuk →</button>
+
+      <div class="divider">atau gunakan akun demo</div>
+      <div class="demo-accounts">
+        <div class="demo-title">AKUN DEMO TERSEDIA</div>
+        <div class="demo-item" onclick="fillDemo('siswa01','siswa123','siswa')">
+          <span class="demo-role">🎓 Siswa</span>
+          <span class="demo-cred">siswa01 / siswa123</span>
+          <span class="use-btn">Gunakan</span>
+        </div>
+        <div class="demo-item" onclick="fillDemo('guru01','guru123','guru')">
+          <span class="demo-role">👨‍🏫 Guru</span>
+          <span class="demo-cred">guru01 / guru123</span>
+          <span class="use-btn">Gunakan</span>
+        </div>
+        <div class="demo-item" onclick="fillDemo('admin','admin123','admin')">
+          <span class="demo-role">⚙️ Admin</span>
+          <span class="demo-cred">admin / admin123</span>
+          <span class="use-btn">Gunakan</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-daftar" style="display:none">
+      <div class="form-group"><label>NAMA LENGKAP</label><input type="text" placeholder="Nama lengkap siswa"></div>
+      <div class="form-group"><label>NIS / NIP</label><input type="text" placeholder="Nomor induk siswa/pegawai"></div>
+      <div class="form-group"><label>EMAIL</label><input type="email" placeholder="email@sekolah.com"></div>
+      <div class="form-group"><label>PASSWORD</label><input type="password" placeholder="Buat password baru"></div>
+      <div class="form-group">
+        <label>KELAS</label>
+        <select>
+          <option value="">-- Pilih Kelas --</option>
+          <option>Kelas VII A</option><option>Kelas VII B</option>
+          <option>Kelas VIII A</option><option>Kelas VIII B</option>
+          <option>Kelas IX A</option><option>Kelas IX B</option>
+        </select>
+      </div>
+      <button class="btn-login" onclick="alert('Pendaftaran memerlukan persetujuan admin. Hubungi admin sekolah.')">Daftar Akun</button>
+    </div>
+  </div>
+
+  <div class="back-link"><a href="index.html">← Kembali ke Beranda</a></div>
+</div>
+
+<script>
+  let selectedRole = 'siswa';
+  function switchTab(t) {
+    document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',i===(t==='login'?0:1)));
+    document.getElementById('tab-login').style.display = t==='login'?'block':'none';
+    document.getElementById('tab-daftar').style.display = t==='daftar'?'block':'none';
+  }
+  function selectRole(el, role) {
+    document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('selected'));
+    el.classList.add('selected'); selectedRole = role;
+  }
+  function fillDemo(user, pass, role) {
+    document.getElementById('username').value = user;
+    document.getElementById('password').value = pass;
+    document.querySelectorAll('.role-btn').forEach(b=>{
+      if(b.querySelector('.r-label').textContent.toLowerCase()===role) { b.classList.add('selected'); selectedRole=role; }
+      else b.classList.remove('selected');
+    });
+  }
+  function doLogin() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    if(!u||!p){alert('Username dan password harus diisi!');return;}
+    const demos = {
+      'siswa01':['siswa123','dashboard-siswa.html'],
+      'guru01':['guru123','dashboard-guru.html'],
+      'admin':['admin123','dashboard-admin.html'],
+    };
+    if(demos[u] && demos[u][0]===p) {
+      sessionStorage.setItem('role',selectedRole);
+      sessionStorage.setItem('nama',u);
+      location.href = demos[u][1];
+    } else {
+      alert('Username atau password salah!\n\nGunakan akun demo yang tersedia.');
+    }
+  }
+</script>
+</body>
+</html>

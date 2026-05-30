@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f4c35">
+<title>Ujian Online - MAS AT-TAHZIB</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hijau: #0f4c35;
+    --hijau-mid: #166b4a;
+    --hijau-light: #22c55e;
+    --emas: #d4a855;
+    --emas-light: #f0c97a;
+    --krem: #fdf6e3;
+    --putih: #ffffff;
+    --gelap: #0a1a12;
+    --teks: #1a2e1f;
+    --abu: #6b7a6e;
+    --shadow: 0 20px 60px rgba(15,76,53,0.15);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--krem);
+    color: var(--teks);
+    overflow-x: hidden;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed; top:0; width:100%; z-index:100;
+    background: rgba(15,76,53,0.97);
+    backdrop-filter: blur(12px);
+    padding: 14px 40px;
+    display: flex; align-items:center; justify-content:space-between;
+    border-bottom: 1px solid rgba(212,168,85,0.3);
+  }
+  .nav-brand { display:flex; align-items:center; gap:12px; }
+  .nav-logo {
+    width:40px; height:40px; background: var(--emas);
+    border-radius:50%; display:flex; align-items:center; justify-content:center;
+    font-family:'Amiri',serif; font-size:18px; color:var(--hijau); font-weight:700;
+  }
+  .nav-title { color:white; font-weight:700; font-size:15px; line-height:1.2; }
+  .nav-title span { display:block; font-weight:300; font-size:11px; opacity:0.7; letter-spacing:1px; text-transform:uppercase; }
+  .nav-btn {
+    background: var(--emas); color: var(--hijau);
+    padding: 9px 22px; border-radius:8px; font-weight:700; font-size:13px;
+    text-decoration:none; transition:all 0.2s;
+  }
+  .nav-btn:hover { background: var(--emas-light); transform:translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--hijau) 0%, var(--hijau-mid) 50%, #1a4a2e 100%);
+    display: flex; align-items:center; justify-content:center;
+    text-align:center; padding: 100px 20px 60px;
+    position: relative; overflow:hidden;
+  }
+  .hero::before {
+    content:'';
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(212,168,85,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(34,197,94,0.06) 0%, transparent 50%),
+                      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a855' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-arabic {
+    font-family:'Amiri',serif; font-size:28px; color:var(--emas-light);
+    margin-bottom:16px; opacity:0.9; animation: fadeDown 0.8s ease;
+  }
+  .hero h1 {
+    font-size: clamp(32px,6vw,64px); font-weight:800; color:white;
+    line-height:1.1; margin-bottom:20px;
+    animation: fadeDown 0.9s ease;
+  }
+  .hero h1 em { color:var(--emas-light); font-style:normal; }
+  .hero p {
+    font-size:16px; color:rgba(255,255,255,0.75); max-width:560px; margin:0 auto 40px;
+    line-height:1.7; animation: fadeDown 1s ease;
+  }
+  .hero-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation: fadeDown 1.1s ease; }
+  .btn-primary {
+    background: var(--emas); color:var(--hijau);
+    padding:14px 32px; border-radius:10px; font-weight:700; font-size:15px;
+    text-decoration:none; transition:all 0.25s; display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary:hover { background:var(--emas-light); transform:translateY(-2px); box-shadow:0 8px 24px rgba(212,168,85,0.4); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1); color:white;
+    padding:14px 32px; border-radius:10px; font-weight:600; font-size:15px;
+    text-decoration:none; border:1px solid rgba(255,255,255,0.25); transition:all 0.25s;
+  }
+  .btn-secondary:hover { background:rgba(255,255,255,0.18); transform:translateY(-2px); }
+
+  /* STATS */
+  .stats {
+    display:flex; gap:40px; justify-content:center; flex-wrap:wrap;
+    margin-top:60px; animation: fadeUp 1.2s ease;
+  }
+  .stat { text-align:center; color:white; }
+  .stat-num { font-size:32px; font-weight:800; color:var(--emas-light); }
+  .stat-label { font-size:12px; opacity:0.6; text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+
+  /* FEATURES */
+  section.features {
+    padding: 100px 40px;
+    background: var(--krem);
+  }
+  .section-header { text-align:center; margin-bottom:60px; }
+  .section-tag {
+    display:inline-block; background:rgba(15,76,53,0.1); color:var(--hijau);
+    padding:6px 16px; border-radius:20px; font-size:12px; font-weight:700;
+    letter-spacing:1px; text-transform:uppercase; margin-bottom:14px;
+  }
+  .section-header h2 { font-size:clamp(26px,4vw,40px); font-weight:800; color:var(--hijau); }
+  .section-header p { color:var(--abu); margin-top:10px; font-size:15px; }
+
+  .features-grid {
+    display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap:24px; max-width:1100px; margin:0 auto;
+  }
+  .feature-card {
+    background:white; border-radius:16px; padding:28px;
+    border:1px solid rgba(15,76,53,0.08);
+    transition:all 0.3s; position:relative; overflow:hidden;
+  }
+  .feature-card::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:3px;
+    background: linear-gradient(90deg, var(--hijau), var(--emas));
+    transform:scaleX(0); transform-origin:left; transition:transform 0.3s;
+  }
+  .feature-card:hover { transform:translateY(-4px); box-shadow:var(--shadow); }
+  .feature-card:hover::before { transform:scaleX(1); }
+  .feature-icon {
+    width:52px; height:52px; border-radius:12px;
+    background:linear-gradient(135deg, var(--hijau), var(--hijau-mid));
+    display:flex; align-items:center; justify-content:center;
+    font-size:24px; margin-bottom:16px;
+  }
+  .feature-card h3 { font-size:17px; font-weight:700; color:var(--hijau); margin-bottom:8px; }
+  .feature-card p { font-size:14px; color:var(--abu); line-height:1.6; }
+
+  /* ROLES */
+  section.roles {
+    background: linear-gradient(135deg, var(--hijau) 0%, #1a4a2e 100%);
+    padding:100px 40px;
+  }
+  .roles .section-header h2, .roles .section-tag { color:white; }
+  .roles .section-tag { background:rgba(255,255,255,0.15); }
+  .roles .section-header p { color:rgba(255,255,255,0.6); }
+  .roles-grid {
+    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
+    max-width:900px; margin:0 auto;
+  }
+  .role-card {
+    background:rgba(255,255,255,0.08); border:1px solid rgba(212,168,85,0.25);
+    border-radius:16px; padding:28px 24px; text-align:center; flex:1; min-width:150px; max-width:180px;
+    transition:all 0.3s; cursor:pointer;
+  }
+  .role-card:hover { background:rgba(212,168,85,0.15); transform:translateY(-4px); }
+  .role-icon { font-size:32px; margin-bottom:12px; }
+  .role-card h3 { color:var(--emas-light); font-size:15px; font-weight:700; }
+  .role-card p { color:rgba(255,255,255,0.5); font-size:12px; margin-top:4px; }
+
+  /* CTA */
+  section.cta {
+    padding:100px 40px; text-align:center;
+    background: var(--krem);
+  }
+  .cta-box {
+    max-width:640px; margin:0 auto;
+    background:linear-gradient(135deg,var(--hijau),var(--hijau-mid));
+    border-radius:24px; padding:60px 40px;
+    box-shadow:0 30px 80px rgba(15,76,53,0.25);
+  }
+  .cta-box .hero-arabic { margin-bottom:20px; }
+  .cta-box h2 { font-size:clamp(22px,4vw,34px); font-weight:800; color:white; margin-bottom:14px; }
+  .cta-box p { color:rgba(255,255,255,0.7); font-size:15px; margin-bottom:32px; }
+
+  /* FOOTER */
+  footer {
+    background:var(--gelap); color:rgba(255,255,255,0.5);
+    text-align:center; padding:30px 20px; font-size:13px;
+  }
+  footer strong { color:var(--emas-light); }
+
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:600px) {
+    nav { padding:12px 16px; }
+    section.features, section.roles, section.cta { padding:60px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">م</div>
+    <div class="nav-title">
+      MAS AT-TAHZIB
+      <span>Platform Ujian Online</span>
+    </div>
+  </div>
+  <a href="login.html" class="nav-btn">Masuk →</a>
+</nav>
+
+<section class="hero">
+  <div>
+    <div class="hero-arabic">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <h1>Platform Ujian &<br><em>Pembelajaran Online</em><br>Anti-Contek AI</h1>
+    <p>Sistem ujian digital modern dengan teknologi AI Anti-Contek, face detection, dan monitoring realtime untuk menjaga integritas pendidikan.</p>
+    <div class="hero-btns">
+      <a href="login.html" class="btn-primary">🚀 Mulai Sekarang</a>
+      <a href="#fitur" class="btn-secondary">Lihat Fitur ↓</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-num">90+</div><div class="stat-label">Siswa</div></div>
+      <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Pengajar</div></div>
+      <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Mata Pelajaran</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Online</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="features" id="fitur">
+  <div class="section-header">
+    <div class="section-tag">✦ Fitur Unggulan</div>
+    <h2>Teknologi Terdepan untuk<br>Pendidikan Modern</h2>
+    <p>Semua yang dibutuhkan untuk ujian online yang aman dan efisien</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>Anti-Contek AI</h3>
+      <p>Face detection, tab monitoring, multi-face warning, screenshot detection, dan recording realtime selama ujian berlangsung.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📡</div>
+      <h3>Monitoring Live</h3>
+      <p>Pengawas memantau semua siswa secara realtime melalui kamera. Notifikasi otomatis jika terdeteksi kecurangan.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📂</div>
+      <h3>Import Soal AI</h3>
+      <p>Upload Word, PDF, Excel, atau gambar — sistem AI otomatis ekstrak dan rapikan soal menjadi bank soal digital.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏦</div>
+      <h3>Bank Soal Pintar</h3>
+      <p>Penyimpanan terpusat dengan kategorisasi otomatis, tingkat kesulitan, soal HOTS, dan acak soal otomatis.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Analitik Cerdas</h3>
+      <p>AI menganalisis kemampuan siswa, rekomendasikan materi, prediksi nilai, dan deteksi siswa yang perlu perhatian.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <h3>Multi Platform</h3>
+      <p>Akses dari laptop, tablet, dan smartphone. Tampilan responsif dan ringan untuk koneksi internet terbatas.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📋</div>
+      <h3>Raport Digital</h3>
+      <p>Generate raport otomatis, export PDF/Excel/Word, ranking kelas, dan cetak kartu ujian dengan sekali klik.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Absensi Digital</h3>
+      <p>Face recognition, QR code, GPS location, dan rekap otomatis kehadiran siswa setiap hari.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📚</div>
+      <h3>Materi Multimedia</h3>
+      <p>PDF, Video, Audio, PowerPoint, E-book, dan kelas online interaktif dalam satu platform terintegrasi.</p>
+    </div>
+  </div>
+</section>
+
+<section class="roles">
+  <div class="section-header">
+    <div class="section-tag">✦ Multi Peran</div>
+    <h2>Dashboard Khusus Setiap Pengguna</h2>
+    <p>Setiap peran memiliki tampilan dan akses yang berbeda</p>
+  </div>
+  <div class="roles-grid">
+    <div class="role-card" onclick="location.href='login.html'">
+      <div class="role-icon">⚙️</div>
+      <h3>Admin</h3><p>Kelola sistem</p>
+    </div>
+    <div class="role-card" onclick="location.href='login.html'">
+      <div class="role-icon">🏫</div>
+      <h3>Kepala Sekolah</h3><p>Pantau sekolah</p>
+    </div>
+    <div class="role-card" onclick="location.href='login.html'">
+      <div class="role-icon">👨‍🏫</div>
+      <h3>Guru</h3><p>Mengajar online</p>
+    </div>
+    <div class="role-card" onclick="location.href='login.html'">
+      <div class="role-icon">🎓</div>
+      <h3>Siswa</h3><p>Belajar & ujian</p>
+    </div>
+    <div class="role-card" onclick="location.href='login.html'">
+      <div class="role-icon">👁️</div>
+      <h3>Pengawas</h3><p>Monitor ujian</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="cta-box">
+    <div class="hero-arabic">اِقْرَأْ بِاسْمِ رَبِّكَ</div>
+    <h2>Mulai Perjalanan<br>Belajar Sekarang</h2>
+    <p>Platform ujian online yang aman, modern, dan mudah digunakan untuk semua civitas akademik.</p>
+    <a href="login.html" class="btn-primary">Login Sekarang →</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <strong>MAS AT-TAHZIB</strong> · Platform Ujian Online · Dibuat dengan ❤️ untuk pendidikan modern</p>
+</footer>
+
+</body>
+</html>

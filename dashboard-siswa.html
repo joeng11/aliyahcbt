@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Siswa — Ujian Online</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--hijau:#0f4c35;--hijau-mid:#166b4a;--emas:#d4a855;--emas-light:#f0c97a;--krem:#fdf6e3;--abu:#6b7a6e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:#f0f4f1;display:flex;min-height:100vh;}
+
+  /* SIDEBAR */
+  .sidebar{width:240px;background:var(--hijau);min-height:100vh;display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;z-index:50;}
+  .sb-header{padding:24px 20px;border-bottom:1px solid rgba(255,255,255,0.1);}
+  .sb-logo{display:flex;align-items:center;gap:10px;}
+  .sb-icon{width:36px;height:36px;background:var(--emas);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--hijau);}
+  .sb-name{color:white;font-size:13px;font-weight:700;line-height:1.3;}
+  .sb-name span{display:block;font-weight:400;font-size:11px;opacity:0.5;margin-top:1px;}
+  .sb-user{padding:16px 20px;background:rgba(255,255,255,0.06);margin:12px;border-radius:10px;}
+  .sb-user-name{color:white;font-size:13px;font-weight:700;}
+  .sb-user-role{color:var(--emas-light);font-size:11px;margin-top:2px;}
+  .sb-menu{padding:8px;flex:1;}
+  .sb-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:9px;color:rgba(255,255,255,0.65);font-size:13px;font-weight:600;cursor:pointer;transition:all 0.2s;text-decoration:none;margin-bottom:2px;}
+  .sb-item:hover,.sb-item.active{background:rgba(255,255,255,0.12);color:white;}
+  .sb-item.active{background:rgba(212,168,85,0.2);color:var(--emas-light);}
+  .sb-icon2{width:20px;text-align:center;font-size:16px;}
+  .sb-footer{padding:12px;border-top:1px solid rgba(255,255,255,0.1);}
+  .sb-logout{display:flex;align-items:center;gap:8px;padding:10px 12px;color:rgba(255,255,255,0.4);font-size:13px;cursor:pointer;border-radius:8px;transition:all 0.2s;}
+  .sb-logout:hover{background:rgba(239,68,68,0.15);color:#fca5a5;}
+
+  /* MAIN */
+  .main{margin-left:240px;flex:1;padding:28px;min-height:100vh;}
+  .top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+  .page-title{font-size:22px;font-weight:800;color:#1a2e1f;}
+  .page-sub{font-size:13px;color:var(--abu);margin-top:2px;}
+  .top-date{background:white;padding:8px 16px;border-radius:8px;font-size:13px;color:var(--abu);font-weight:600;border:1px solid #e5e7eb;}
+
+  /* STATS */
+  .stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;}
+  .stat-card{background:white;border-radius:14px;padding:20px;border:1px solid #e5e7eb;}
+  .stat-card.green{background:linear-gradient(135deg,var(--hijau),var(--hijau-mid));border:none;}
+  .stat-card.gold{background:linear-gradient(135deg,#92400e,#b45309);border:none;}
+  .stat-label{font-size:11px;font-weight:700;color:var(--abu);letter-spacing:0.5px;text-transform:uppercase;}
+  .stat-card.green .stat-label,.stat-card.gold .stat-label{color:rgba(255,255,255,0.6);}
+  .stat-val{font-size:28px;font-weight:800;color:#1a2e1f;margin-top:4px;}
+  .stat-card.green .stat-val,.stat-card.gold .stat-val{color:white;}
+  .stat-sub{font-size:11px;color:var(--abu);margin-top:4px;}
+  .stat-card.green .stat-sub,.stat-card.gold .stat-sub{color:rgba(255,255,255,0.55);}
+
+  /* UJIAN SECTION */
+  .section-title{font-size:16px;font-weight:800;color:#1a2e1f;margin-bottom:14px;}
+  .ujian-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:28px;}
+  .ujian-card{background:white;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;transition:all 0.25s;}
+  .ujian-card:hover{box-shadow:0 8px 24px rgba(0,0,0,0.08);transform:translateY(-2px);}
+  .ujian-header{padding:16px 18px 12px;border-bottom:1px solid #f3f4f6;}
+  .ujian-mapel{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;}
+  .badge-mapel{padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;}
+  .badge-green{background:#dcfce7;color:#15803d;}
+  .badge-blue{background:#dbeafe;color:#1d4ed8;}
+  .badge-orange{background:#ffedd5;color:#c2410c;}
+  .badge-purple{background:#f3e8ff;color:#7e22ce;}
+  .ujian-nama{font-size:15px;font-weight:700;color:#1a2e1f;}
+  .ujian-body{padding:14px 18px;}
+  .ujian-info{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px;}
+  .info-item{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--abu);}
+  .ujian-status{display:flex;align-items:center;justify-content:space-between;}
+  .status-badge{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:700;}
+  .status-soon{background:#fef9c3;color:#854d0e;}
+  .status-active{background:#dcfce7;color:#15803d;animation:pulse 1.5s ease infinite;}
+  .status-done{background:#f1f5f9;color:#64748b;}
+  .btn-mulai{background:var(--hijau);color:white;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:pointer;transition:all 0.2s;}
+  .btn-mulai:hover{background:var(--hijau-mid);transform:scale(1.03);}
+  .btn-disabled{background:#e5e7eb;color:#9ca3af;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:700;border:none;cursor:not-allowed;}
+
+  /* NILAI TABLE */
+  .nilai-table{width:100%;border-collapse:collapse;}
+  .nilai-table th{background:#f9fafb;padding:10px 14px;font-size:11px;font-weight:700;color:var(--abu);text-align:left;letter-spacing:0.5px;border-bottom:1px solid #e5e7eb;}
+  .nilai-table td{padding:12px 14px;font-size:13px;border-bottom:1px solid #f3f4f6;color:#374151;}
+  .nilai-table tr:last-child td{border-bottom:none;}
+  .nilai-num{font-weight:800;font-size:15px;}
+  .nilai-a{color:#15803d;} .nilai-b{color:#1d4ed8;} .nilai-c{color:#c2410c;}
+  .card-box{background:white;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;margin-bottom:24px;}
+  .card-box-header{padding:16px 20px;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;justify-content:space-between;}
+
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.7}}
+  @media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.stats-row{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="sb-header">
+    <div class="sb-logo">
+      <div class="sb-icon">م</div>
+      <div class="sb-name">Nama Sekolah<span>Platform Ujian Online</span></div>
+    </div>
+  </div>
+  <div class="sb-user">
+    <div class="sb-user-name" id="sidebarNama">Siswa</div>
+    <div class="sb-user-role">🎓 Siswa Aktif</div>
+  </div>
+  <nav class="sb-menu">
+    <a class="sb-item active"><span class="sb-icon2">🏠</span>Dashboard</a>
+    <a class="sb-item" onclick="showSection('ujian')"><span class="sb-icon2">📝</span>Ujian Saya</a>
+    <a class="sb-item" onclick="showSection('nilai')"><span class="sb-icon2">📊</span>Nilai & Raport</a>
+    <a class="sb-item"><span class="sb-icon2">📚</span>Materi</a>
+    <a class="sb-item"><span class="sb-icon2">📅</span>Jadwal</a>
+    <a class="sb-item"><span class="sb-icon2">💬</span>Diskusi</a>
+    <a class="sb-item"><span class="sb-icon2">⚙️</span>Pengaturan</a>
+  </nav>
+  <div class="sb-footer">
+    <div class="sb-logout" onclick="logout()">
+      <span>🚪</span> Keluar
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="top-bar">
+    <div>
+      <div class="page-title">Dashboard Siswa 🎓</div>
+      <div class="page-sub" id="welcomeMsg">Selamat datang!</div>
+    </div>
+    <div class="top-date" id="currentDate"></div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card green">
+      <div class="stat-label">Ujian Hari Ini</div>
+      <div class="stat-val">2</div>
+      <div class="stat-sub">1 sedang berlangsung</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">Rata-rata Nilai</div>
+      <div class="stat-val">84.5</div>
+      <div class="stat-sub">Semester ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Ujian Selesai</div>
+      <div class="stat-val" style="color:var(--hijau)">12</div>
+      <div class="stat-sub">Total semester ini</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Kehadiran</div>
+      <div class="stat-val" style="color:var(--hijau)">97%</div>
+      <div class="stat-sub">Bulan ini</div>
+    </div>
+  </div>
+
+  <div class="section-title">📝 Ujian Aktif & Mendatang</div>
+  <div class="ujian-grid">
+    <div class="ujian-card">
+      <div class="ujian-header">
+        <span class="badge-mapel badge-green">Matematika</span>
+        <div class="ujian-nama">UAS Matematika Kelas IX</div>
+      </div>
+      <div class="ujian-body">
+        <div class="ujian-info">
+          <div class="info-item">⏱️ 90 menit</div>
+          <div class="info-item">📋 40 soal</div>
+          <div class="info-item">📅 Hari ini 08:00</div>
+        </div>
+        <div class="ujian-status">
+          <span class="status-badge status-active">🟢 Berlangsung</span>
+          <button class="btn-mulai" onclick="mulaiUjian()">Mulai Ujian →</button>
+        </div>
+      </div>
+    </div>
+    <div class="ujian-card">
+      <div class="ujian-header">
+        <span class="badge-mapel badge-blue">B. Indonesia</span>
+        <div class="ujian-nama">UAS Bahasa Indonesia</div>
+      </div>
+      <div class="ujian-body">
+        <div class="ujian-info">
+          <div class="info-item">⏱️ 60 menit</div>
+          <div class="info-item">📋 35 soal</div>
+          <div class="info-item">📅 Besok 10:00</div>
+        </div>
+        <div class="ujian-status">
+          <span class="status-badge status-soon">⏳ Belum Dimulai</span>
+          <button class="btn-disabled">Belum Waktunya</button>
+        </div>
+      </div>
+    </div>
+    <div class="ujian-card">
+      <div class="ujian-header">
+        <span class="badge-mapel badge-orange">IPA</span>
+        <div class="ujian-nama">UAS Ilmu Pengetahuan Alam</div>
+      </div>
+      <div class="ujian-body">
+        <div class="ujian-info">
+          <div class="info-item">⏱️ 90 menit</div>
+          <div class="info-item">📋 50 soal</div>
+          <div class="info-item">📅 Lusa 08:00</div>
+        </div>
+        <div class="ujian-status">
+          <span class="status-badge status-soon">⏳ Belum Dimulai</span>
+          <button class="btn-disabled">Belum Waktunya</button>
+        </div>
+      </div>
+    </div>
+    <div class="ujian-card">
+      <div class="ujian-header">
+        <span class="badge-mapel badge-purple">Fiqih</span>
+        <div class="ujian-nama">UAS Fiqih</div>
+      </div>
+      <div class="ujian-body">
+        <div class="ujian-info">
+          <div class="info-item">⏱️ 60 menit</div>
+          <div class="info-item">📋 30 soal</div>
+          <div class="info-item">📅 30 Mei 09:00</div>
+        </div>
+        <div class="ujian-status">
+          <span class="status-badge status-done">✅ Selesai</span>
+          <span style="font-size:13px;font-weight:700;color:var(--hijau)">Nilai: 88</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-box">
+    <div class="card-box-header">
+      <div class="section-title" style="margin:0">📊 Rekap Nilai Semester</div>
+      <button style="background:var(--hijau);color:white;padding:7px 14px;border-radius:7px;border:none;font-size:12px;font-weight:700;cursor:pointer;">Export PDF</button>
+    </div>
+    <table class="nilai-table">
+      <thead>
+        <tr><th>MATA PELAJARAN</th><th>NILAI HARIAN</th><th>UTS</th><th>UAS</th><th>RATA-RATA</th><th>GRADE</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Matematika</td><td>82</td><td>80</td><td>—</td><td>81</td><td><span class="nilai-num nilai-b">B</span></td></tr>
+        <tr><td>Bahasa Indonesia</td><td>88</td><td>85</td><td>—</td><td>86.5</td><td><span class="nilai-num nilai-a">A</span></td></tr>
+        <tr><td>Fiqih</td><td>90</td><td>87</td><td>88</td><td>88.3</td><td><span class="nilai-num nilai-a">A</span></td></tr>
+        <tr><td>IPA</td><td>78</td><td>75</td><td>—</td><td>76.5</td><td><span class="nilai-num nilai-b">B</span></td></tr>
+        <tr><td>B. Inggris</td><td>85</td><td>83</td><td>—</td><td>84</td><td><span class="nilai-num nilai-a">A</span></td></tr>
+        <tr><td>Al-Qur'an Hadits</td><td>92</td><td>90</td><td>—</td><td>91</td><td><span class="nilai-num nilai-a">A</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  const nama = sessionStorage.getItem('nama') || 'Siswa';
+  document.getElementById('sidebarNama').textContent = nama;
+  document.getElementById('welcomeMsg').textContent = `Semangat belajar, ${nama}! 💪`;
+  const now = new Date();
+  document.getElementById('currentDate').textContent = now.toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  function logout() {
+    if(confirm('Yakin ingin keluar?')) { sessionStorage.clear(); location.href='login.html'; }
+  }
+  function mulaiUjian() {
+    location.href = 'ujian.html';
+  }
+  function showSection(s) {
+    if(s==='ujian') alert('Halaman Ujian — semua ujian Anda tersedia di bagian atas!');
+    if(s==='nilai') document.querySelector('.card-box').scrollIntoView({behavior:'smooth'});
+  }
+</script>
+</body>
+</html>
